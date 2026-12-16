@@ -3,6 +3,7 @@ import '../theme/app_tokens.dart';
 import 'add_card_screen.dart';
 import 'send_money_screen.dart';
 import 'add_money_screen.dart';
+import 'profile_screen.dart';
 
 class DashboardScreen extends StatefulWidget {
   const DashboardScreen({super.key});
@@ -74,7 +75,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
               ? _buildWallet()
               : _tab == 2
                   ? _buildActivity()
-                  : const Center(child: Text('Profile coming in Flow E')),
+                  : const ProfileScreen(),
       bottomNavigationBar: BottomNavigationBar(
         currentIndex: _tab,
         onTap: (i) => setState(() => _tab = i),
