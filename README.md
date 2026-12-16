@@ -52,3 +52,7 @@ Built as a take home interview practical test.
 
 
 
+<<<<<<< Updated upstream
+=======
+
+>>>>>>> Stashed changes
