@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import '../theme/app_tokens.dart';
 import 'add_card_screen.dart';
 import 'send_money_screen.dart';
+import 'add_money_screen.dart';
 
 class DashboardScreen extends StatefulWidget {
   const DashboardScreen({super.key});
@@ -12,6 +13,7 @@ class DashboardScreen extends StatefulWidget {
 class _DashboardScreenState extends State<DashboardScreen> {
   bool _balanceVisible = true;
   int _tab = 0;
+  double _balance = 1240.50;
 
   final _activities = const [
     ('Sent to T. Moyo', '- USD 120.00', 'Today'),
@@ -20,7 +22,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
   ];
 
   String get _balanceText =>
-      _balanceVisible ? 'USD 1,240.50' : 'USD ••••••';
+      _balanceVisible ? 'USD ${_balance.toStringAsFixed(2)}' : 'USD ••••••';
 
   @override
   Widget build(BuildContext context) {
@@ -82,23 +84,35 @@ class _DashboardScreenState extends State<DashboardScreen> {
                     children: [
                       Expanded(
                         child: ElevatedButton(
-  onPressed: () => Navigator.push(
-    context,
-    MaterialPageRoute(builder: (_) => const SendMoneyScreen()),
-  ),
-  child: const Text('Send money'),
-),
+                          onPressed: () => Navigator.push(
+                            context,
+                            MaterialPageRoute(builder: (_) => const SendMoneyScreen()),
+                          ),
+                          child: const Text('Send money'),
+                        ),
                       ),
                       const SizedBox(width: AppTokens.s12),
                       Expanded(
                         child: OutlinedButton(
-                          onPressed: () {},
+                          onPressed: () async {
+                            final added = await Navigator.push<double>(
+                              context,
+                              MaterialPageRoute(builder: (_) => const AddMoneyScreen()),
+                            );
+                            if (added != null) {
+                              setState(() => _balance += added);
+                            }
+                          },
                           style: OutlinedButton.styleFrom(
-                            foregroundColor: Colors.white,
-                            side: const BorderSide(color: Colors.white),
-                            minimumSize: const Size(double.infinity, 52),
-                            shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(AppTokens.radiusPill)),
-                          ),
+  padding: const EdgeInsets.symmetric(vertical: AppTokens.s12),
+  foregroundColor: Colors.white,
+  side: const BorderSide(color: Colors.white),
+  shape: RoundedRectangleBorder(
+    borderRadius: BorderRadius.circular(AppTokens.radiusInput),
+  ),
+),
+
+                    
                           child: const Text('Add money'),
                         ),
                       ),
@@ -137,9 +151,9 @@ class _DashboardScreenState extends State<DashboardScreen> {
                     ),
                   ),
                   TextButton(
-  onPressed: () => Navigator.push(context, MaterialPageRoute(builder: (_) => const AddCardScreen())),
-  child: const Text('Add card'),
-),
+                    onPressed: () => Navigator.push(context, MaterialPageRoute(builder: (_) => const AddCardScreen())),
+                    child: const Text('Add card'),
+                  ),
                 ],
               ),
             ),
