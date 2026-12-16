@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import '../theme/app_tokens.dart';
 import 'add_card_screen.dart';
+import 'send_money_screen.dart';
 
 class DashboardScreen extends StatefulWidget {
   const DashboardScreen({super.key});
@@ -81,10 +82,12 @@ class _DashboardScreenState extends State<DashboardScreen> {
                     children: [
                       Expanded(
                         child: ElevatedButton(
-                          onPressed: () {},
-                          style: ElevatedButton.styleFrom(backgroundColor: Colors.white, foregroundColor: AppTokens.primary),
-                          child: const Text('Send money'),
-                        ),
+  onPressed: () => Navigator.push(
+    context,
+    MaterialPageRoute(builder: (_) => const SendMoneyScreen()),
+  ),
+  child: const Text('Send money'),
+),
                       ),
                       const SizedBox(width: AppTokens.s12),
                       Expanded(
