@@ -65,7 +65,30 @@ class _SendMoneyScreenState extends State<SendMoneyScreen> {
             ])),
           ],
           const SizedBox(height: AppTokens.s24),
-          ElevatedButton(onPressed: valid ? () => Navigator.push(context, MaterialPageRoute(builder: (_) => SendReviewScreen(recipient: _selected!, usd: _usd, fee: _fee, zar: _zar))) : null, child: const Text('Continue')),
+          ElevatedButton(
+  onPressed: valid
+      ? () async {
+          final success = await Navigator.push<bool>(
+            context,
+            MaterialPageRoute(
+              builder: (_) => SendReviewScreen(
+                recipient: _selected!,
+                usd: _usd,
+                fee: _fee,
+                zar: _zar,
+              ),
+            ),
+          );
+          if (success == true && context.mounted) {
+            Navigator.pop(context, {
+              'name': _selected!.name,
+              'amount': _usd,
+            });
+          }
+        }
+      : null,
+  child: const Text('Continue'),
+),
         ]),
       ),
     );

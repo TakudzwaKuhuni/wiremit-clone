@@ -19,7 +19,7 @@ class SendSuccessScreen extends StatelessWidget {
           const SizedBox(height: AppTokens.s8),
           Text('Reference: $ref', style: const TextStyle(color: AppTokens.textSecondary)),
           const SizedBox(height: AppTokens.s32),
-          ElevatedButton(onPressed: () { Navigator.popUntil(context, (r) => r.isFirst); }, child: const Text('Done')),
+          ElevatedButton(onPressed: () { Navigator.pop(context, true); }, child: const Text('Done')),
         ]),
       )),
     );

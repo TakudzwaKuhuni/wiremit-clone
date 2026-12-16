@@ -26,7 +26,20 @@ class SendReviewScreen extends StatelessWidget {
             _row('Delivery', 'Instant • Mobile Money'),
           ])),
           const Spacer(),
-          ElevatedButton(onPressed: () => Navigator.push(context, MaterialPageRoute(builder: (_) => SendSuccessScreen(recipient: recipient, zar: zar))), child: const Text('Confirm & send')),
+          ElevatedButton(
+  onPressed: () async {
+    final success = await Navigator.push<bool>(
+      context,
+      MaterialPageRoute(
+        builder: (_) => SendSuccessScreen(recipient: recipient, zar: zar),
+      ),
+    );
+    if (success == true && context.mounted) {
+      Navigator.pop(context, true);
+    }
+  },
+  child: const Text('Confirm & send'),
+),
           const SizedBox(height: AppTokens.s8),
           const Text('Demo: no real money is sent.', style: TextStyle(color: AppTokens.textSecondary, fontSize: AppTokens.caption)),
         ]),
