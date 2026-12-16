@@ -14,7 +14,7 @@ class DashboardScreen extends StatefulWidget {
 class _DashboardScreenState extends State<DashboardScreen> {
   bool _balanceVisible = true;
   int _tab = 0;
-  double _balance = 2240.50;
+  double _balance = 1240.50;
 
   // Made mutable so Send Money can add to it
   final List<(String, String, String)> _activities = [
