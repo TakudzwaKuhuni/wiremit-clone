@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import '../theme/app_tokens.dart';
+import 'add_card_screen.dart';
 
 class DashboardScreen extends StatefulWidget {
   const DashboardScreen({super.key});
@@ -132,7 +133,10 @@ class _DashboardScreenState extends State<DashboardScreen> {
                       ],
                     ),
                   ),
-                  TextButton(onPressed: () {}, child: const Text('View card')),
+                  TextButton(
+  onPressed: () => Navigator.push(context, MaterialPageRoute(builder: (_) => const AddCardScreen())),
+  child: const Text('Add card'),
+),
                 ],
               ),
             ),
